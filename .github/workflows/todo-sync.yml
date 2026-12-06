@@ -1,0 +1,73 @@
+
+name: Synchronize TODO
+
+on:
+  issues:
+    types:
+      - opened
+      - closed
+      - reopened
+      - edited
+      - labeled
+      - unlabeled
+      - milestoned
+      - demilestoned
+      - deleted
+      - transferred
+
+  milestone:
+    types:
+      - edited
+      - deleted
+
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: read
+
+concurrency:
+  group: todo-sync
+  cancel-in-progress: false
+
+jobs:
+  synchronize:
+    name: Generate TODO.md
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: dev
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Generate TODO
+        run: pnpm todo:sync
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+      - name: Commit changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add TODO.md
+
+          if git diff --cached --quiet; then
+            echo "TODO.md is already up to date."
+          else
+            git commit -m "chore(todo): synchronize GitHub issues"
+            git push origin HEAD:dev
+          fi
