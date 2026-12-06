@@ -9,9 +9,9 @@
 | Indicateur | Valeur |
 | --- | ---: |
 | Total | 6 |
-| Ouvertes | 1 |
-| Fermées | 5 |
-| Avancement | 83 % |
+| Ouvertes | 0 |
+| Fermées | 6 |
+| Avancement | 100 % |
 
 ## Roadmap
 
@@ -27,9 +27,9 @@
 
 ### v0.2.0 - Extraction
 
-**Avancement : 0/1 (0 %)**
+**Avancement : 1/1 (100 %)**
 
-- [ ] **P1** [#6](https://github.com/SandBox-Workshop/royal-chronicle/issues/6) — Etudier le format des sauvegardes Kenshi
+- [x] **P1** [#6](https://github.com/SandBox-Workshop/royal-chronicle/issues/6) — Etudier le format des sauvegardes Kenshi
 
 ---
 
