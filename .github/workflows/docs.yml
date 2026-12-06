@@ -29,8 +29,11 @@ jobs:
           node-version: 24
           cache: pnpm
 
-      - name: Install dependencies
+      - name: Install project dependencies
         run: pnpm install --frozen-lockfile
+
+      - name: Install documentation dependencies
+        run: pnpm --dir website install --frozen-lockfile
 
       - name: Build documentation
         run: pnpm docs:build
