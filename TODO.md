@@ -9,18 +9,18 @@
 | Indicateur | Valeur |
 | --- | ---: |
 | Total | 6 |
-| Ouvertes | 5 |
-| Fermées | 1 |
-| Avancement | 17 % |
+| Ouvertes | 4 |
+| Fermées | 2 |
+| Avancement | 33 % |
 
 ## Roadmap
 
 ### v0.1.0 - Fondations
 
-**Avancement : 1/5 (20 %)**
+**Avancement : 2/5 (40 %)**
 
 - [x] **P1** [#3](https://github.com/SandBox-Workshop/royal-chronicle/issues/3) — Automatiser la generation du TODO.md
-- [ ] **P2** [#1](https://github.com/SandBox-Workshop/royal-chronicle/issues/1) — Configurer ESLint
+- [x] **P2** [#1](https://github.com/SandBox-Workshop/royal-chronicle/issues/1) — Configurer ESLint
 - [ ] **P2** [#2](https://github.com/SandBox-Workshop/royal-chronicle/issues/2) — Personnaliser Docusaurus
 - [ ] **P2** [#4](https://github.com/SandBox-Workshop/royal-chronicle/issues/4) — Configurer la CI
 - [ ] **P2** [#5](https://github.com/SandBox-Workshop/royal-chronicle/issues/5) — Documenter les decisions architecturales
