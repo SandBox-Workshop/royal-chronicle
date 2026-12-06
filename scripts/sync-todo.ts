@@ -44,9 +44,9 @@ function fetchIssues(): Issue[] {
 function getPriority(issue: Issue): number {
   const labels = issue.labels.map((label) => label.name);
 
-  if (labels.includes("priority:high")) return 1;
-  if (labels.includes("priority:medium")) return 2;
-  if (labels.includes("priority:low")) return 3;
+  if (labels.includes("priority:high")) {return 1;}
+  if (labels.includes("priority:medium")) {return 2;}
+  if (labels.includes("priority:low")) {return 3;}
 
   return 4;
 }
@@ -56,7 +56,7 @@ function sortIssues(a: Issue, b: Issue): number {
 }
 
 function getProgress(issues: Issue[]): number {
-  if (issues.length === 0) return 0;
+  if (issues.length === 0) {return 0;}
 
   const closed = issues.filter((issue) => issue.state === "CLOSED").length;
 
