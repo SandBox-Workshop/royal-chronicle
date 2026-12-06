@@ -10,7 +10,11 @@
     "build": "tsc",
     "todo:sync": "tsx scripts/sync-todo.ts",
     "lint": "eslint .",
-    "lint:fix": "eslint . --fix"
+    "lint:fix": "eslint . --fix",
+    "docs:dev": "pnpm --dir website start",
+    "docs:build": "pnpm --dir website build",
+    "docs:serve": "pnpm --dir website serve",
+    "docs:clear": "pnpm --dir website clear"
   },
   "keywords": [],
   "author": "",
