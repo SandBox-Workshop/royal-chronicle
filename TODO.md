@@ -9,9 +9,9 @@
 | Indicateur | Valeur |
 | --- | ---: |
 | Total | 24 |
-| Ouvertes | 9 |
-| Fermées | 15 |
-| Avancement | 63 % |
+| Ouvertes | 8 |
+| Fermées | 16 |
+| Avancement | 67 % |
 
 ## Roadmap
 
@@ -41,10 +41,10 @@
 
 ### v0.3.0 - Detection
 
-**Avancement : 1/10 (10 %)**
+**Avancement : 2/10 (20 %)**
 
 - [x] **P4** [#28](https://github.com/SandBox-Workshop/royal-chronicle/issues/28) — Design campaign event model
-- [ ] **P4** [#29](https://github.com/SandBox-Workshop/royal-chronicle/issues/29) — Implement snapshot loading and validation
+- [x] **P4** [#29](https://github.com/SandBox-Workshop/royal-chronicle/issues/29) — Implement snapshot loading and validation
 - [ ] **P4** [#30](https://github.com/SandBox-Workshop/royal-chronicle/issues/30) — Implement snapshot comparator
 - [ ] **P4** [#31](https://github.com/SandBox-Workshop/royal-chronicle/issues/31) — Implement character event detector
 - [ ] **P4** [#32](https://github.com/SandBox-Workshop/royal-chronicle/issues/32) — Implement squad event detector
