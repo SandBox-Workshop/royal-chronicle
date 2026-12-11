@@ -1,0 +1,160 @@
+import { parseArgs } from "node:util";
+
+import { ExtractCommand } from "./commands/extract.command.js";
+
+import type { ExtractCommandOptions } from "./commands/extract.command.js";
+
+/**
+ * Représente les flux de sortie utilisés par la CLI.
+ */
+export interface CliStreams {
+  readonly stdout: (message: string) => void;
+  readonly stderr: (message: string) => void;
+}
+
+/**
+ * Gère les commandes et les arguments de Royal Chronicle.
+ */
+export class Cli {
+  private readonly extractCommand = new ExtractCommand();
+
+  /**
+   * Initialise le gestionnaire de commandes.
+   *
+   * @param streams - Les fonctions d'écriture des flux.
+   */
+  public constructor(private readonly streams: CliStreams) {}
+
+  /**
+   * Exécute une commande de Royal Chronicle.
+   *
+   * @param args - Les arguments transmis à la CLI.
+   * @returns Le code de sortie du processus.
+   */
+  public async run(args: readonly string[]): Promise<number> {
+    try {
+      const command = args[0];
+
+      if (command === undefined || command === "--help" || command === "-h") {
+        this.printHelp();
+
+        return 0;
+      }
+
+      switch (command) {
+        case "extract":
+          return await this.runExtract(args.slice(1));
+
+        default:
+          throw new Error(`Unknown command: ${command}`);
+      }
+    } catch (error: unknown) {
+      const message = error instanceof Error ? error.message : String(error);
+
+      this.streams.stderr(`Error: ${message}\n`);
+
+      return 1;
+    }
+  }
+
+  /**
+   * Analyse et exécute la commande d'extraction.
+   *
+   * @param args - Les arguments de la commande.
+   * @returns Le code de sortie.
+   */
+  private async runExtract(args: readonly string[]): Promise<number> {
+    const { values, positionals } = parseArgs({
+      args: [...args],
+      strict: true,
+      allowPositionals: true,
+      options: {
+        output: {
+          type: "string",
+          short: "o",
+        },
+        pretty: {
+          type: "boolean",
+          default: false,
+        },
+        help: {
+          type: "boolean",
+          short: "h",
+          default: false,
+        },
+      },
+    });
+
+    if (values.help) {
+      this.printExtractHelp();
+
+      return 0;
+    }
+
+    const saveDirectory = positionals[0];
+
+    if (positionals.length !== 1 || saveDirectory === undefined) {
+      throw new Error("Expected exactly one save directory");
+    }
+
+    const options: ExtractCommandOptions = {
+      saveDirectory,
+      pretty: values.pretty ?? false,
+      ...(values.output === undefined ? {} : { output: values.output }),
+    };
+
+    const result = await this.extractCommand.execute(options);
+
+    if (result.length > 0) {
+      this.streams.stdout(result);
+    }
+
+    return 0;
+  }
+
+  /**
+   * Affiche l'aide générale de Royal Chronicle.
+   */
+  private printHelp(): void {
+    this.streams.stdout(
+      [
+        "Royal Chronicle",
+        "",
+        "Usage:",
+        "  royal-chronicle <command> [options]",
+        "",
+        "Commands:",
+        "  extract    Extract a Kenshi campaign snapshot",
+        "",
+        "Options:",
+        "  -h, --help    Display help",
+        "",
+        "Run royal-chronicle extract --help for more information.",
+        "",
+      ].join("\n"),
+    );
+  }
+
+  /**
+   * Affiche l'aide de la commande d'extraction.
+   */
+  private printExtractHelp(): void {
+    this.streams.stdout(
+      [
+        "Extract a Kenshi campaign snapshot",
+        "",
+        "Usage:",
+        "  royal-chronicle extract <save-directory> [options]",
+        "",
+        "Options:",
+        "  -o, --output <file>    Write the snapshot to a new file",
+        "      --pretty           Format the JSON output",
+        "  -h, --help             Display help",
+        "",
+        "Without --output, the snapshot is written to stdout.",
+        "Existing output files are never overwritten.",
+        "",
+      ].join("\n"),
+    );
+  }
+}
