@@ -1,0 +1,8 @@
+{
+  "label": "Guide utilisateur",
+  "position": 2,
+  "link": {
+    "type": "generated-index",
+    "description": "Installation et utilisation de Royal Chronicle."
+  }
+}
