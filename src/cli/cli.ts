@@ -1,8 +1,10 @@
 import { parseArgs } from "node:util";
 
 import { ExtractCommand } from "./commands/extract.command.js";
+import { DetectCommand } from "./commands/detect.command.js";
 
 import type { ExtractCommandOptions } from "./commands/extract.command.js";
+import type { DetectCommandOptions } from "./commands/detect.command.js";
 
 /**
  * Représente les flux de sortie utilisés par la CLI.
@@ -13,10 +15,22 @@ export interface CliStreams {
 }
 
 /**
+ * Représente les arguments communs aux commandes.
+ */
+interface ParsedCommandArguments {
+  readonly positionals: string[];
+  readonly pretty: boolean;
+  readonly help: boolean;
+  readonly output?: string;
+}
+
+/**
  * Gère les commandes et les arguments de Royal Chronicle.
  */
 export class Cli {
   private readonly extractCommand = new ExtractCommand();
+
+  private readonly detectCommand = new DetectCommand();
 
   /**
    * Initialise le gestionnaire de commandes.
@@ -45,6 +59,9 @@ export class Cli {
         case "extract":
           return await this.runExtract(args.slice(1));
 
+        case "detect":
+          return await this.runDetect(args.slice(1));
+
         default:
           throw new Error(`Unknown command: ${command}`);
       }
@@ -58,12 +75,14 @@ export class Cli {
   }
 
   /**
-   * Analyse et exécute la commande d'extraction.
+   * Analyse les arguments communs aux commandes.
    *
-   * @param args - Les arguments de la commande.
-   * @returns Le code de sortie.
+   * @param args - Les arguments à analyser.
+   * @returns Les arguments et options normalisés.
    */
-  private async runExtract(args: readonly string[]): Promise<number> {
+  private parseCommandArguments(
+    args: readonly string[],
+  ): ParsedCommandArguments {
     const { values, positionals } = parseArgs({
       args: [...args],
       strict: true,
@@ -85,25 +104,84 @@ export class Cli {
       },
     });
 
-    if (values.help) {
+    return {
+      positionals,
+      pretty: values.pretty ?? false,
+      help: values.help ?? false,
+      ...(values.output === undefined ? {} : { output: values.output }),
+    };
+  }
+
+  /**
+   * Analyse et exécute la commande d'extraction.
+   *
+   * @param args - Les arguments de la commande.
+   * @returns Le code de sortie.
+   */
+  private async runExtract(args: readonly string[]): Promise<number> {
+    const parsed = this.parseCommandArguments(args);
+
+    if (parsed.help) {
       this.printExtractHelp();
 
       return 0;
     }
 
-    const saveDirectory = positionals[0];
+    const saveDirectory = parsed.positionals[0];
 
-    if (positionals.length !== 1 || saveDirectory === undefined) {
+    if (parsed.positionals.length !== 1 || saveDirectory === undefined) {
       throw new Error("Expected exactly one save directory");
     }
 
     const options: ExtractCommandOptions = {
       saveDirectory,
-      pretty: values.pretty ?? false,
-      ...(values.output === undefined ? {} : { output: values.output }),
+      pretty: parsed.pretty,
+      ...(parsed.output === undefined ? {} : { output: parsed.output }),
     };
 
     const result = await this.extractCommand.execute(options);
+
+    if (result.length > 0) {
+      this.streams.stdout(result);
+    }
+
+    return 0;
+  }
+
+  /**
+   * Analyse et exécute la commande de détection.
+   *
+   * @param args - Les arguments de la commande.
+   * @returns Le code de sortie.
+   */
+  private async runDetect(args: readonly string[]): Promise<number> {
+    const parsed = this.parseCommandArguments(args);
+
+    if (parsed.help) {
+      this.printDetectHelp();
+
+      return 0;
+    }
+
+    const before = parsed.positionals[0];
+    const after = parsed.positionals[1];
+
+    if (
+      parsed.positionals.length !== 2 ||
+      before === undefined ||
+      after === undefined
+    ) {
+      throw new Error("Expected exactly two snapshot files");
+    }
+
+    const options: DetectCommandOptions = {
+      before,
+      after,
+      pretty: parsed.pretty,
+      ...(parsed.output === undefined ? {} : { output: parsed.output }),
+    };
+
+    const result = await this.detectCommand.execute(options);
 
     if (result.length > 0) {
       this.streams.stdout(result);
@@ -125,11 +203,12 @@ export class Cli {
         "",
         "Commands:",
         "  extract    Extract a Kenshi campaign snapshot",
+        "  detect     Detect events between two campaign snapshots",
         "",
         "Options:",
         "  -h, --help    Display help",
         "",
-        "Run royal-chronicle extract --help for more information.",
+        "Run royal-chronicle <command> --help for more information.",
         "",
       ].join("\n"),
     );
@@ -152,6 +231,34 @@ export class Cli {
         "  -h, --help             Display help",
         "",
         "Without --output, the snapshot is written to stdout.",
+        "Existing output files are never overwritten.",
+        "",
+      ].join("\n"),
+    );
+  }
+
+  /**
+   * Affiche l'aide de la commande de détection.
+   */
+  private printDetectHelp(): void {
+    this.streams.stdout(
+      [
+        "Detect events between two campaign snapshots",
+        "",
+        "Usage:",
+        "  royal-chronicle detect <before> <after> [options]",
+        "",
+        "Arguments:",
+        "  before    Initial campaign snapshot",
+        "  after     Final campaign snapshot",
+        "",
+        "Options:",
+        "  -o, --output <file>    Write the events to a new file",
+        "      --pretty           Format the JSON output",
+        "  -h, --help             Display help",
+        "",
+        "Snapshots must be provided in chronological order.",
+        "Without --output, the events are written to stdout.",
         "Existing output files are never overwritten.",
         "",
       ].join("\n"),
