@@ -15,7 +15,9 @@
     "docs:serve": "pnpm --dir website serve",
     "docs:clear": "pnpm --dir website clear",
     "build": "tsc",
-    "cli": "node dist/cli/index.js"
+    "cli": "node dist/cli/index.js",
+    "test:unit": "vitest run tests/unit/",
+    "test:integration": "pnpm build && vitest run tests/integration/"
   },
   "bin": {
     "royal-chronicle": "./dist/cli/index.js"

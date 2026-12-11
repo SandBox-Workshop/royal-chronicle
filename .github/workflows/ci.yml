@@ -40,8 +40,11 @@ jobs:
       - name: Typecheck
         run: pnpm typecheck
 
-      - name: Tests
-        run: pnpm test
+      - name: Unit tests
+        run: pnpm test:unit
 
       - name: Build
         run: pnpm build
+
+      - name: Integration tests
+        run: pnpm exec vitest run tests/integration/
