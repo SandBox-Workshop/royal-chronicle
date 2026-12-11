@@ -1,24 +1,49 @@
 {
-  "name": "RoyalChronicle",
-  "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "name": "royal-chronicle",
+  "version": "0.2.0",
+  "description": "A CLI tool for extracting Kenshi campaign data and generating automated roleplay chronicles.",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "royal-chronicle": "./dist/cli/index.js"
+  },
   "scripts": {
     "typecheck": "tsc --noEmit",
-    "test": "vitest run --passWithNoTests",
+    "test": "pnpm build && vitest run",
     "test:watch": "vitest",
-    "build": "tsc",
+    "test:unit": "vitest run tests/unit/",
+    "test:integration": "pnpm build && vitest run tests/integration/",
     "todo:sync": "tsx scripts/sync-todo.ts",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
     "docs:dev": "pnpm --dir website start",
     "docs:build": "pnpm --dir website build",
     "docs:serve": "pnpm --dir website serve",
-    "docs:clear": "pnpm --dir website clear"
+    "docs:clear": "pnpm --dir website clear",
+    "build": "tsc",
+    "cli": "node dist/cli/index.js"
   },
-  "keywords": [],
-  "author": "",
+  "keywords": [
+    "kenshi",
+    "cli",
+    "save-parser",
+    "roleplay",
+    "campaign",
+    "chronicle"
+  ],
+  "author": "SandBox Workshop",
   "license": "ISC",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SandBox-Workshop/royal-chronicle.git"
+  },
+  "bugs": {
+    "url": "https://github.com/SandBox-Workshop/royal-chronicle/issues"
+  },
+  "homepage": "https://sandbox-workshop.github.io/royal-chronicle/",
+  "engines": {
+    "node": ">=24"
+  },
   "packageManager": "pnpm@12.26.0+sha512.5b4e5e08e703dcbc8bfe091e747d1cf70b3449d96da39137b050cb4904f3eaa4ce3cf9e45fb09a3290a64f03d8e8b370f95b90ef9a937fd00fb39f83348345a9",
   "devDependencies": {
     "@eslint/js": "^10.0.1",
@@ -29,6 +54,5 @@
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.74.0",
     "vitest": "5.1.2"
-  },
-  "type": "module"
+  }
 }
