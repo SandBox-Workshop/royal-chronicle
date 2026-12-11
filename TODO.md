@@ -8,10 +8,10 @@
 
 | Indicateur | Valeur |
 | --- | ---: |
-| Total | 24 |
-| Ouvertes | 0 |
+| Total | 31 |
+| Ouvertes | 7 |
 | Fermées | 24 |
-| Avancement | 100 % |
+| Avancement | 77 % |
 
 ## Roadmap
 
@@ -53,6 +53,18 @@
 - [x] **P4** [#35](https://github.com/SandBox-Workshop/royal-chronicle/issues/35) — Implement CLI detection command
 - [x] **P4** [#36](https://github.com/SandBox-Workshop/royal-chronicle/issues/36) — Implement detection integration tests
 - [x] **P4** [#37](https://github.com/SandBox-Workshop/royal-chronicle/issues/37) — Validate detection with real Kenshi snapshots
+
+### v0.4.0 - Journal RP
+
+**Avancement : 0/7 (0 %)**
+
+- [ ] **P4** [#44](https://github.com/SandBox-Workshop/royal-chronicle/issues/44) — Design campaign journal model
+- [ ] **P4** [#45](https://github.com/SandBox-Workshop/royal-chronicle/issues/45) — Implement detection result loading and validation
+- [ ] **P4** [#46](https://github.com/SandBox-Workshop/royal-chronicle/issues/46) — Implement campaign timeline builder
+- [ ] **P4** [#47](https://github.com/SandBox-Workshop/royal-chronicle/issues/47) — Implement campaign event narrator
+- [ ] **P4** [#48](https://github.com/SandBox-Workshop/royal-chronicle/issues/48) — Implement Markdown journal renderer
+- [ ] **P4** [#49](https://github.com/SandBox-Workshop/royal-chronicle/issues/49) — Implement CLI journal command
+- [ ] **P4** [#50](https://github.com/SandBox-Workshop/royal-chronicle/issues/50) — Implement journal integration tests
 
 ---
 
