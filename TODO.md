@@ -8,10 +8,10 @@
 
 | Indicateur | Valeur |
 | --- | ---: |
-| Total | 31 |
-| Ouvertes | 7 |
+| Total | 32 |
+| Ouvertes | 8 |
 | Fermées | 24 |
-| Avancement | 77 % |
+| Avancement | 75 % |
 
 ## Roadmap
 
@@ -56,7 +56,7 @@
 
 ### v0.4.0 - Journal RP
 
-**Avancement : 0/7 (0 %)**
+**Avancement : 0/8 (0 %)**
 
 - [ ] **P4** [#44](https://github.com/SandBox-Workshop/royal-chronicle/issues/44) — Design campaign journal model
 - [ ] **P4** [#45](https://github.com/SandBox-Workshop/royal-chronicle/issues/45) — Implement detection result loading and validation
@@ -65,6 +65,7 @@
 - [ ] **P4** [#48](https://github.com/SandBox-Workshop/royal-chronicle/issues/48) — Implement Markdown journal renderer
 - [ ] **P4** [#49](https://github.com/SandBox-Workshop/royal-chronicle/issues/49) — Implement CLI journal command
 - [ ] **P4** [#50](https://github.com/SandBox-Workshop/royal-chronicle/issues/50) — Implement journal integration tests
+- [ ] **P4** [#51](https://github.com/SandBox-Workshop/royal-chronicle/issues/51) — Validate journal with real Kenshi campaign
 
 ---
 
