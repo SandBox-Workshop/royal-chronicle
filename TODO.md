@@ -8,10 +8,10 @@
 
 | Indicateur | Valeur |
 | --- | ---: |
-| Total | 22 |
-| Ouvertes | 8 |
+| Total | 24 |
+| Ouvertes | 10 |
 | Fermées | 14 |
-| Avancement | 64 % |
+| Avancement | 58 % |
 
 ## Roadmap
 
@@ -41,7 +41,7 @@
 
 ### v0.3.0 - Detection
 
-**Avancement : 0/8 (0 %)**
+**Avancement : 0/10 (0 %)**
 
 - [ ] **P4** [#28](https://github.com/SandBox-Workshop/royal-chronicle/issues/28) — Design campaign event model
 - [ ] **P4** [#29](https://github.com/SandBox-Workshop/royal-chronicle/issues/29) — Implement snapshot loading and validation
@@ -51,6 +51,8 @@
 - [ ] **P4** [#33](https://github.com/SandBox-Workshop/royal-chronicle/issues/33) — Implement faction event detector
 - [ ] **P4** [#34](https://github.com/SandBox-Workshop/royal-chronicle/issues/34) — Implement campaign event detection engine
 - [ ] **P4** [#35](https://github.com/SandBox-Workshop/royal-chronicle/issues/35) — Implement CLI detection command
+- [ ] **P4** [#36](https://github.com/SandBox-Workshop/royal-chronicle/issues/36) — Implement detection integration tests
+- [ ] **P4** [#37](https://github.com/SandBox-Workshop/royal-chronicle/issues/37) — Validate detection with real Kenshi snapshots
 
 ---
 
