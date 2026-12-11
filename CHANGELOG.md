@@ -5,6 +5,32 @@ sont documentées dans ce fichier.
 
 Le projet suit les principes du versionnage sémantique.
 
+## [0.3.0] - 2026-12-11
+
+### Ajouts
+
+- Chargement et validation des snapshots JSON version 1.
+- Contrôle des identités, des doublons et de la cohérence des effectifs.
+- Comparaison chronologique et indexation des snapshots.
+- Détection des changements de personnages, d'escouades et de faction.
+- Modèle de 11 types d'événements et résultat JSON versionné.
+- Commande CLI `detect` avec export JSON compact ou indenté.
+- Tests unitaires et tests d'intégration de la détection.
+- Guide du format des événements.
+
+### Modifications
+
+- Mutualisation de l'analyse des options CLI.
+- Mise à jour de l'aide et des guides d'utilisation.
+
+### Limitations connues
+
+- Les événements représentent les différences entre deux états, sans
+  connaître leur cause, leur instant exact ou leur ordre réel.
+- Un identifiant de faction identique ne garantit pas une campagne commune.
+- La stabilité des identifiants d'escouade reste à confirmer.
+- La génération du journal roleplay n'est pas encore disponible.
+
 ## [0.2.0] - 2026-12-11
 
 ### Ajouts

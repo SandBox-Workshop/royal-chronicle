@@ -8,9 +8,9 @@
 
 | Indicateur | Valeur |
 | --- | ---: |
-| Total | 14 |
+| Total | 24 |
 | Ouvertes | 0 |
-| Fermées | 14 |
+| Fermées | 24 |
 | Avancement | 100 % |
 
 ## Roadmap
@@ -38,6 +38,21 @@
 - [x] **P4** [#15](https://github.com/SandBox-Workshop/royal-chronicle/issues/15) — Implement campaign snapshot
 - [x] **P4** [#16](https://github.com/SandBox-Workshop/royal-chronicle/issues/16) — Implement CLI extraction command
 - [x] **P4** [#17](https://github.com/SandBox-Workshop/royal-chronicle/issues/17) — Implement extraction integration tests
+
+### v0.3.0 - Detection
+
+**Avancement : 10/10 (100 %)**
+
+- [x] **P4** [#28](https://github.com/SandBox-Workshop/royal-chronicle/issues/28) — Design campaign event model
+- [x] **P4** [#29](https://github.com/SandBox-Workshop/royal-chronicle/issues/29) — Implement snapshot loading and validation
+- [x] **P4** [#30](https://github.com/SandBox-Workshop/royal-chronicle/issues/30) — Implement snapshot comparator
+- [x] **P4** [#31](https://github.com/SandBox-Workshop/royal-chronicle/issues/31) — Implement character event detector
+- [x] **P4** [#32](https://github.com/SandBox-Workshop/royal-chronicle/issues/32) — Implement squad event detector
+- [x] **P4** [#33](https://github.com/SandBox-Workshop/royal-chronicle/issues/33) — Implement faction event detector
+- [x] **P4** [#34](https://github.com/SandBox-Workshop/royal-chronicle/issues/34) — Implement campaign event detection engine
+- [x] **P4** [#35](https://github.com/SandBox-Workshop/royal-chronicle/issues/35) — Implement CLI detection command
+- [x] **P4** [#36](https://github.com/SandBox-Workshop/royal-chronicle/issues/36) — Implement detection integration tests
+- [x] **P4** [#37](https://github.com/SandBox-Workshop/royal-chronicle/issues/37) — Validate detection with real Kenshi snapshots
 
 ---
 
