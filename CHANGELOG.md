@@ -5,6 +5,35 @@ sont documentées dans ce fichier.
 
 Le projet suit les principes du versionnage sémantique.
 
+## [0.4.0] - 2026-12-11
+
+### Ajouts
+
+- Modèle versionné du journal de campagne.
+- Chargement et validation des résultats de détection.
+- Tri chronologique des intervalles et contrôle des chevauchements.
+- Signalement des périodes non couvertes.
+- Narration française déterministe des 11 types d'événements.
+- Génération Markdown et commande CLI `journal`.
+- Prise en charge de plusieurs fichiers de détection.
+- Tests unitaires du moteur et tests d'intégration de la CLI.
+- Guide du journal et exemple de campagne réel.
+
+### Validation
+
+- Génération d'une chronique à partir de trois intervalles issus de
+  quatre sauvegardes de la campagne d'Ysolde Varn.
+- Observation du changement de nom de faction, du changement de zone
+  et de l'apparition de Vone dans une escouade.
+- Conservation de l'intervalle sans changement détecté.
+
+### Limitations connues
+
+- Les résultats ne garantissent pas une origine de campagne commune.
+- Les noms d'escouade peuvent être des identifiants techniques.
+- La narration ne détermine ni les causes ni les heures exactes.
+- Seuls les changements pris en charge par la détection sont racontés.
+
 ## [0.3.0] - 2026-12-11
 
 ### Ajouts
