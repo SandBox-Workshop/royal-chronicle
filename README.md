@@ -1,6 +1,6 @@
 # Royal Chronicle
 
-![Version](https://img.shields.io/badge/version-0.2.0-blue)
+![Version](https://img.shields.io/badge/version-0.3.0-blue)
 ![Node.js](https://img.shields.io/badge/Node.js-24-339933)
 ![TypeScript](https://img.shields.io/badge/TypeScript-6-3178C6)
 ![License](https://img.shields.io/badge/license-ISC-green)
@@ -23,11 +23,12 @@ Le projet est développé par SandBox Workshop.
 - Identification persistante des personnages.
 - Génération de snapshots au format JSON.
 - Protection des sauvegardes originales.
+- Chargement et validation des snapshots JSON.
+- Comparaison de snapshots et détection de 11 types d’événements.
+- Export des événements au format JSON.
 
 ### À venir
 
-- Comparaison de snapshots.
-- Détection automatique des événements.
 - Construction d'une chronologie de campagne.
 - Génération d'un journal roleplay au format Markdown.
 
@@ -69,6 +70,22 @@ pnpm cli extract "<save-directory>" --output snapshot.json --pretty
 Les sauvegardes originales sont uniquement consultées en lecture seule.
 Les fichiers de sortie existants ne sont jamais écrasés.
 
+### Détecter les événements
+
+```bash
+pnpm cli detect before.json after.json --pretty
+```
+
+### Exporter les événements
+
+```bash
+pnpm cli detect before.json after.json --output events.json --pretty
+```
+
+Les snapshots doivent appartenir à la même campagne et être fournis
+dans l'ordre chronologique. Les événements décrivent les différences
+observées, sans déterminer leur cause ni leur instant exact.
+
 ## Développement
 
 ```bash
@@ -96,7 +113,7 @@ Elle présente notamment :
 | --- | --- | --- |
 | v0.1.0 | Fondations | Terminée |
 | v0.2.0 | Extraction | Terminée |
-| v0.3.0 | Détection | Planifiée |
+| v0.3.0 | Détection | Terminée |
 | v0.4.0 | Journal RP | Planifiée |
 
 ## Licence
