@@ -1,14 +1,14 @@
 # Royal Chronicle
 
-![Version](https://img.shields.io/badge/version-0.3.0-blue)
+![Version](https://img.shields.io/badge/version-0.4.0-blue)
 ![Node.js](https://img.shields.io/badge/Node.js-24-339933)
 ![TypeScript](https://img.shields.io/badge/TypeScript-6-3178C6)
 ![License](https://img.shields.io/badge/license-ISC-green)
 ![CI](https://github.com/SandBox-Workshop/royal-chronicle/actions/workflows/ci.yml/badge.svg)
 
 Royal Chronicle est un outil en ligne de commande permettant
-d'analyser les sauvegardes du jeu Kenshi afin de générer,
-à terme, un journal de campagne roleplay automatisé.
+d'analyser les sauvegardes du jeu Kenshi et de générer
+un journal de campagne roleplay automatisé.
 
 Le projet est développé par SandBox Workshop.
 
@@ -26,11 +26,10 @@ Le projet est développé par SandBox Workshop.
 - Chargement et validation des snapshots JSON.
 - Comparaison de snapshots et détection de 11 types d’événements.
 - Export des événements au format JSON.
-
-### À venir
-
+- Chargement et validation des résultats de détection.
 - Construction d'une chronologie de campagne.
 - Génération d'un journal roleplay au format Markdown.
+- Narration déterministe en français, sans service externe.
 
 ## Prérequis
 
@@ -86,6 +85,24 @@ Les snapshots doivent appartenir à la même campagne et être fournis
 dans l'ordre chronologique. Les événements décrivent les différences
 observées, sans déterminer leur cause ni leur instant exact.
 
+### Générer une chronique
+
+```bash
+pnpm cli journal events.json --output journal.md
+```
+
+Plusieurs fichiers peuvent être combinés :
+
+```bash
+pnpm cli journal events-01.json events-02.json --output journal.md
+```
+
+Les intervalles sont triés automatiquement. Les doublons et chevauchements
+sont refusés. Les fichiers doivent provenir de la même campagne.
+La narration ne reconstitue pas les événements non observés.
+
+Voir l'[exemple réel des Charognards](examples/chronique-des-charognards.md).
+
 ## Développement
 
 ```bash
@@ -114,7 +131,7 @@ Elle présente notamment :
 | v0.1.0 | Fondations | Terminée |
 | v0.2.0 | Extraction | Terminée |
 | v0.3.0 | Détection | Terminée |
-| v0.4.0 | Journal RP | Planifiée |
+| v0.4.0 | Journal RP | Terminée |
 
 ## Licence
 

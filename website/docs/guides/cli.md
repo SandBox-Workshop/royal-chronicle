@@ -7,7 +7,7 @@ title: Interface en ligne de commande
 
 Royal Chronicle fournit une interface en ligne de commande
 permettant d'extraire les données d'une campagne Kenshi et de détecter
-les changements entre deux snapshots.
+les changements entre deux snapshots, puis de générer une chronique Markdown.
 
 ## Aide générale
 
@@ -103,6 +103,41 @@ Un identifiant de faction différent provoque une erreur.
 Sans export, le résultat est écrit sur stdout. Avec export, stdout reste vide.
 Consulter le [guide des événements](./events.md) pour le format du résultat.
 
+## Commande journal
+
+La commande `journal` charge un ou plusieurs résultats JSON de `detect`
+et génère une chronique de campagne en français.
+
+### Syntaxe
+
+```text
+royal-chronicle journal <events-file> [events-file...] [options]
+```
+
+### Options
+
+| Option | Description |
+| --- | --- |
+| `-o, --output <file>` | Écrit la chronique dans un nouveau fichier |
+| `-h, --help` | Affiche l'aide de la commande |
+
+### Génération simple
+
+```bash
+pnpm cli journal events.json
+```
+
+### Export de plusieurs intervalles
+
+```bash
+pnpm cli journal events-01.json events-02.json -o journal.md
+```
+
+Les intervalles sont triés automatiquement. Les doublons et chevauchements
+sont refusés. L'option `--pretty` n'est pas disponible pour cette commande.
+Sans export, le Markdown est écrit sur stdout. Avec export, stdout reste vide.
+Consulter le [guide du journal](./journal.md) pour le processus complet.
+
 ## Codes de sortie
 
 | Code | Signification |
@@ -126,3 +161,6 @@ Le répertoire de destination doit exister avant l'export.
 La commande `detect` ne modifie pas les snapshots sources. Elle ne connaît
 pas le répertoire de sauvegarde d’origine : choisir une destination hors
 de ce répertoire.
+
+La commande `journal` ne modifie pas les fichiers de détection sources.
+Comme pour `detect`, choisir une destination hors des sauvegardes Kenshi.
