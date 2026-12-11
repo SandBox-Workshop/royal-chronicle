@@ -7,14 +7,18 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run --passWithNoTests",
     "test:watch": "vitest",
-    "build": "tsc",
     "todo:sync": "tsx scripts/sync-todo.ts",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
     "docs:dev": "pnpm --dir website start",
     "docs:build": "pnpm --dir website build",
     "docs:serve": "pnpm --dir website serve",
-    "docs:clear": "pnpm --dir website clear"
+    "docs:clear": "pnpm --dir website clear",
+    "build": "tsc",
+    "cli": "node dist/cli/index.js"
+  },
+  "bin": {
+    "royal-chronicle": "./dist/cli/index.js"
   },
   "keywords": [],
   "author": "",
