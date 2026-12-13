@@ -8,10 +8,10 @@
 
 | Indicateur | Valeur |
 | --- | ---: |
-| Total | 32 |
-| Ouvertes | 0 |
+| Total | 33 |
+| Ouvertes | 1 |
 | Fermées | 32 |
-| Avancement | 100 % |
+| Avancement | 97 % |
 
 ## Roadmap
 
@@ -66,6 +66,12 @@
 - [x] **P4** [#49](https://github.com/SandBox-Workshop/royal-chronicle/issues/49) — Implement CLI journal command
 - [x] **P4** [#50](https://github.com/SandBox-Workshop/royal-chronicle/issues/50) — Implement journal integration tests
 - [x] **P4** [#51](https://github.com/SandBox-Workshop/royal-chronicle/issues/51) — Validate journal with real Kenshi campaign
+
+### Sans milestone
+
+**Avancement : 0/1 (0 %)**
+
+- [ ] **P4** [#56](https://github.com/SandBox-Workshop/royal-chronicle/issues/56) — Fix member count mismatch in enslaved campaigns
 
 ---
 
