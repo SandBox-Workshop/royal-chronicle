@@ -8,10 +8,10 @@
 
 | Indicateur | Valeur |
 | --- | ---: |
-| Total | 35 |
-| Ouvertes | 0 |
+| Total | 43 |
+| Ouvertes | 8 |
 | Fermées | 35 |
-| Avancement | 100 % |
+| Avancement | 81 % |
 
 ## Roadmap
 
@@ -66,6 +66,19 @@
 - [x] **P4** [#49](https://github.com/SandBox-Workshop/royal-chronicle/issues/49) — Implement CLI journal command
 - [x] **P4** [#50](https://github.com/SandBox-Workshop/royal-chronicle/issues/50) — Implement journal integration tests
 - [x] **P4** [#51](https://github.com/SandBox-Workshop/royal-chronicle/issues/51) — Validate journal with real Kenshi campaign
+
+### v0.5.0 - User Experience
+
+**Avancement : 0/8 (0 %)**
+
+- [ ] **P4** [#70](https://github.com/SandBox-Workshop/royal-chronicle/issues/70) — Implement direct chronicle generation from snapshots
+- [ ] **P4** [#71](https://github.com/SandBox-Workshop/royal-chronicle/issues/71) — Implement journal append mode
+- [ ] **P4** [#72](https://github.com/SandBox-Workshop/royal-chronicle/issues/72) — Prevent duplicate journal intervals
+- [ ] **P4** [#73](https://github.com/SandBox-Workshop/royal-chronicle/issues/73) — Implement explicit output overwrite mode
+- [ ] **P4** [#74](https://github.com/SandBox-Workshop/royal-chronicle/issues/74) — Automatically create output directories
+- [ ] **P4** [#75](https://github.com/SandBox-Workshop/royal-chronicle/issues/75) — Improve CLI error messages
+- [ ] **P4** [#76](https://github.com/SandBox-Workshop/royal-chronicle/issues/76) — Add user experience integration tests
+- [ ] **P4** [#77](https://github.com/SandBox-Workshop/royal-chronicle/issues/77) — Update documentation for v0.5.0
 
 ### Sans milestone
 
