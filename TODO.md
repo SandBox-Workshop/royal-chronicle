@@ -9,9 +9,9 @@
 | Indicateur | Valeur |
 | --- | ---: |
 | Total | 33 |
-| Ouvertes | 1 |
-| Fermées | 32 |
-| Avancement | 97 % |
+| Ouvertes | 0 |
+| Fermées | 33 |
+| Avancement | 100 % |
 
 ## Roadmap
 
@@ -69,9 +69,9 @@
 
 ### Sans milestone
 
-**Avancement : 0/1 (0 %)**
+**Avancement : 1/1 (100 %)**
 
-- [ ] **P4** [#56](https://github.com/SandBox-Workshop/royal-chronicle/issues/56) — Exclude internal dead squads from campaign snapshots
+- [x] **P4** [#56](https://github.com/SandBox-Workshop/royal-chronicle/issues/56) — Exclude internal dead squads from campaign snapshots
 
 ---
 
