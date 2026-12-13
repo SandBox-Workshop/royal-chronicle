@@ -21,7 +21,10 @@
     "docs:serve": "pnpm --dir website serve",
     "docs:clear": "pnpm --dir website clear",
     "build": "tsc",
-    "cli": "node dist/cli/index.js"
+    "cli": "node dist/cli/index.js",
+    "task:start": "tsx scripts/workflow/task-start.ts",
+    "task:publish": "tsx scripts/workflow/task-publish.ts",
+    "task:sync": "tsx scripts/workflow/task-sync.ts"
   },
   "keywords": [
     "kenshi",
