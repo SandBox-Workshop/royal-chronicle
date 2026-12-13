@@ -30,10 +30,13 @@ export class CampaignSnapshotBuilder {
   private static readonly SQUAD_RECORD_TYPE = 30;
   private static readonly CHARACTER_STATE_RECORD_TYPE = 36;
 
+  private static readonly DEAD_SQUAD_NAME = "__DEAD_SQUAD__";
+
   private readonly characterIdentity = new CharacterIdentity();
 
   /**
-   * Identifie les escouades appartenant à la faction du joueur.
+   * Identifie les escouades actives appartenant à la faction du joueur.
+   * Les escouades internes de personnages morts sont exclues.
    *
    * @param quickSave - Les données générales de la sauvegarde.
    * @returns Les descripteurs des escouades du joueur.
@@ -46,7 +49,9 @@ export class CampaignSnapshotBuilder {
 
     const factionId = this.readString(faction, "gamedata stringID");
 
-    return this.resolveSquads(quickSave, factionId);
+    return this.resolveSquads(quickSave, factionId).filter(
+      (squad) => squad.name !== CampaignSnapshotBuilder.DEAD_SQUAD_NAME,
+    );
   }
 
   /**
@@ -70,7 +75,19 @@ export class CampaignSnapshotBuilder {
 
     const time = this.buildTime(player);
 
-    const descriptors = this.resolveSquads(quickSave, faction.id);
+    const allDescriptors = this.resolveSquads(quickSave, faction.id);
+
+    // Le compteur brut inclut les escouades internes de personnages morts.
+    if (allDescriptors.length !== faction.squadCount) {
+      throw new Error(
+        `Squad count mismatch: expected=${faction.squadCount}, ` +
+          `actual=${allDescriptors.length}`,
+      );
+    }
+
+    const descriptors = allDescriptors.filter(
+      (squad) => squad.name !== CampaignSnapshotBuilder.DEAD_SQUAD_NAME,
+    );
 
     const squads: CampaignSquad[] = [];
     const identities = new Set<string>();
@@ -100,13 +117,6 @@ export class CampaignSnapshotBuilder {
       });
     }
 
-    if (squads.length !== faction.squadCount) {
-      throw new Error(
-        `Squad count mismatch: expected=${faction.squadCount}, ` +
-          `actual=${squads.length}`,
-      );
-    }
-
     if (identities.size !== faction.memberCount) {
       throw new Error(
         `Member count mismatch: expected=${faction.memberCount}, ` +
@@ -117,7 +127,7 @@ export class CampaignSnapshotBuilder {
     return {
       schemaVersion: 1,
       time,
-      faction,
+      faction: { ...faction, squadCount: squads.length },
       squads,
     };
   }

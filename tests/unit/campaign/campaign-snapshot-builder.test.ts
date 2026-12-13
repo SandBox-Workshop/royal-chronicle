@@ -923,4 +923,128 @@ describe("CampaignSnapshotBuilder", () => {
       expect(snapshot.squads).toEqual([]);
     });
   });
+
+  describe("Escouades internes de personnages morts", () => {
+    const deadFile = "platoon/Sans-Nom_1.platoon";
+
+    function createDeadSquadRecord(): KenshiRecord {
+      return {
+        ...createPlatoonRecord("Sans-Nom_1", deadFile),
+        name: "__DEAD_SQUAD__",
+      };
+    }
+
+    function createSaveWithDeadSquad(): KenshiQuickSave {
+      return createQuickSave([
+        createPlayerRecord(1, 2),
+        createFactionRecord(),
+        createPlatoonRecord(),
+        createDeadSquadRecord(),
+      ]);
+    }
+
+    it("exclut le descripteur interne des escouades à charger", () => {
+      expect(builder.resolvePlayerSquads(createSaveWithDeadSquad())).toEqual([
+        { id: "Sans-Nom_0", name: "Sans-Nom_0", sourceFile: SOURCE_FILE },
+      ]);
+    });
+
+    it("normalise les effectifs sans charger le platoon mort", () => {
+      const snapshot = builder.build(
+        createSaveWithDeadSquad(),
+        createPlatoons(),
+      );
+
+      expect(snapshot).toEqual(
+        builder.build(createQuickSave(), createPlatoons()),
+      );
+      expect(snapshot.faction.squadCount).toBe(1);
+      expect(snapshot.faction.memberCount).toBe(1);
+    });
+
+    it("ignore les personnages du platoon mort même lorsqu'il est fourni", () => {
+      const platoons = createPlatoons();
+      platoons.set(
+        deadFile,
+        createPlatoon([
+          createCharacterState(2, "Vica"),
+          createSquadRecord([createMemberReference(2)]),
+        ]),
+      );
+
+      expect(builder.build(createSaveWithDeadSquad(), platoons)).toEqual(
+        builder.build(createQuickSave(), createPlatoons()),
+      );
+    });
+
+    it("accepte une faction ne contenant que l'escouade morte", () => {
+      const quickSave = createQuickSave([
+        createPlayerRecord(0, 1),
+        createFactionRecord(),
+        createDeadSquadRecord(),
+      ]);
+
+      expect(builder.resolvePlayerSquads(quickSave)).toEqual([]);
+      const snapshot = builder.build(quickSave, new Map());
+      expect(snapshot.squads).toEqual([]);
+      expect(snapshot.faction.squadCount).toBe(0);
+      expect(snapshot.faction.memberCount).toBe(0);
+    });
+
+    it("conserve les escouades dont le nom ressemble au marqueur interne", () => {
+      const record = { ...createPlatoonRecord(), name: "__DEAD_SQUAD__ bis" };
+      const quickSave = createQuickSave([
+        createPlayerRecord(),
+        createFactionRecord(),
+        record,
+      ]);
+
+      expect(builder.resolvePlayerSquads(quickSave)).toHaveLength(1);
+      expect(builder.build(quickSave, createPlatoons()).squads[0]?.name).toBe(
+        record.name,
+      );
+    });
+
+    it("rejette un compteur brut d'escouades incohérent malgré le filtrage", () => {
+      const quickSave = createQuickSave([
+        createPlayerRecord(1, 1),
+        createFactionRecord(),
+        createPlatoonRecord(),
+        createDeadSquadRecord(),
+      ]);
+
+      expect(() => builder.build(quickSave, createPlatoons())).toThrow(
+        "Squad count mismatch: expected=1, actual=2",
+      );
+    });
+
+    it("rejette un compteur de membres incohérent malgré le filtrage", () => {
+      const quickSave = createQuickSave([
+        createPlayerRecord(2, 2),
+        createFactionRecord(),
+        createPlatoonRecord(),
+        createDeadSquadRecord(),
+      ]);
+
+      expect(() => builder.build(quickSave, createPlatoons())).toThrow(
+        "Member count mismatch: expected=2, actual=1",
+      );
+    });
+
+    it("exige toujours le fichier de l'escouade active", () => {
+      expect(() => builder.build(createSaveWithDeadSquad(), new Map())).toThrow(
+        `Missing platoon: ${SOURCE_FILE}`,
+      );
+    });
+
+    it("ne modifie pas le compteur brut de la sauvegarde", () => {
+      const quickSave = createSaveWithDeadSquad();
+      const original = structuredClone(quickSave);
+
+      builder.resolvePlayerSquads(quickSave);
+      builder.build(quickSave, createPlatoons());
+
+      expect(quickSave).toEqual(original);
+    });
+  });
 });
