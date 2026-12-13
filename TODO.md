@@ -9,9 +9,9 @@
 | Indicateur | Valeur |
 | --- | ---: |
 | Total | 35 |
-| Ouvertes | 1 |
-| Fermées | 34 |
-| Avancement | 97 % |
+| Ouvertes | 0 |
+| Fermées | 35 |
+| Avancement | 100 % |
 
 ## Roadmap
 
@@ -69,11 +69,11 @@
 
 ### Sans milestone
 
-**Avancement : 2/3 (67 %)**
+**Avancement : 3/3 (100 %)**
 
 - [x] **P4** [#56](https://github.com/SandBox-Workshop/royal-chronicle/issues/56) — Exclude internal dead squads from campaign snapshots
 - [x] **P4** [#62](https://github.com/SandBox-Workshop/royal-chronicle/issues/62) — Automate Git development workflow
-- [ ] **P4** [#66](https://github.com/SandBox-Workshop/royal-chronicle/issues/66) — Automate release workflow
+- [x] **P4** [#66](https://github.com/SandBox-Workshop/royal-chronicle/issues/66) — Automate release workflow
 
 ---
 
