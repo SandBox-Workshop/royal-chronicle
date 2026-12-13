@@ -3,6 +3,14 @@ import { execFileSync } from "node:child_process";
 export type Runner = (command: string, args: string[]) => string;
 interface Issue { number: number; title: string; state: string }
 interface PullRequest { number: number; state: string; headRefOid: string; baseRefName: string }
+interface PullRequestStatus extends PullRequest {
+  mergeStateStatus: string;
+  statusCheckRollup: { conclusion?: string; state?: string }[];
+}
+type Wait = () => void;
+const waitForGitHub: Wait = (): void => {
+  Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 5000);
+};
 
 /** Construit un nom de branche associé à une issue. */
 export function branchName(issue: Issue): string {
@@ -20,7 +28,7 @@ export function issueNumber(branch: string): number {
 
 /** Orchestre Git et GitHub sans modifier automatiquement le code applicatif. */
 export class TaskWorkflow {
-  public constructor(private readonly run: Runner) {}
+  public constructor(private readonly run: Runner, private readonly wait: Wait = waitForGitHub) {}
 
   private git(...args: string[]): string { return this.run("git", args); }
   private gh(...args: string[]): string { return this.run("gh", args); }
@@ -47,7 +55,7 @@ export class TaskWorkflow {
     this.git("switch", "-c", branchName(issue));
   }
 
-  /** Publie les commits existants et demande la fusion automatique. */
+  /** Publie les commits existants et attend la fusion validée par GitHub. */
   public publish(): void {
     this.clean();
     const branch = this.branch();
@@ -64,11 +72,41 @@ export class TaskWorkflow {
       pr = this.prs(branch).find((item) => item.state === "OPEN");
     }
     if (!pr) { throw new Error("Could not locate open pull request"); }
-    try {
-      this.gh("pr", "merge", String(pr.number), "--auto", "--merge", "--match-head-commit", this.git("rev-parse", "HEAD"));
-    } catch (error) {
-      throw new Error("Auto-merge request failed; inspect PR checks and retry task:publish", { cause: error });
+    this.finishPullRequest(pr.number, branch);
+  }
+
+  /** Attend les contrôles et actualise la branche sans réécrire son historique. */
+  private finishPullRequest(number: number, branch: string): void {
+    const id = String(number);
+    for (let attempt = 0; attempt < 120; attempt++) {
+      const pr = JSON.parse(this.gh("pr", "view", id, "--json", "number,state,headRefOid,baseRefName,mergeStateStatus,statusCheckRollup")) as PullRequestStatus;
+      if (pr.baseRefName !== "dev") { throw new Error("Unexpected pull request base"); }
+      if (pr.state === "MERGED") { return; }
+      if (pr.state !== "OPEN") { throw new Error("Pull request is no longer open"); }
+      if (pr.headRefOid !== this.git("rev-parse", "HEAD")) { throw new Error("Remote task branch changed; inspect and synchronize before retrying"); }
+      if (pr.mergeStateStatus === "DIRTY") { throw new Error("Pull request has merge conflicts"); }
+      if (pr.mergeStateStatus === "BEHIND") {
+        this.git("fetch", "origin", "dev");
+        try {
+          this.git("merge", "--no-edit", "origin/dev");
+        } catch (error) {
+          throw new Error("Could not merge dev into task branch; resolve or abort the merge before retrying", { cause: error });
+        }
+        this.git("push", "origin", branch);
+      } else if (pr.statusCheckRollup.some((check) => ["FAILURE", "CANCELLED", "TIMED_OUT", "ACTION_REQUIRED", "ERROR"].includes(check.conclusion ?? check.state ?? ""))) {
+        throw new Error("Pull request checks failed; inspect CI before retrying");
+      } else if (pr.mergeStateStatus === "CLEAN") {
+        try {
+          this.gh("pr", "merge", id, "--merge", "--match-head-commit", pr.headRefOid);
+        } catch (error) {
+          const latest = JSON.parse(this.gh("pr", "view", id, "--json", "state,mergeStateStatus")) as Pick<PullRequestStatus, "state" | "mergeStateStatus">;
+          if (latest.state === "MERGED") { return; }
+          if (latest.mergeStateStatus !== "BEHIND") { throw new Error("Merge request failed; inspect pull request before retrying", { cause: error }); }
+        }
+      }
+      this.wait();
     }
+    throw new Error("Timed out waiting for pull request merge; retry task:publish");
   }
 
   /** Termine une tâche uniquement si son commit local a été fusionné. */
@@ -77,10 +115,12 @@ export class TaskWorkflow {
     const branch = this.branch();
     const number = issueNumber(branch);
     const head = this.git("rev-parse", "HEAD");
-    const pr = this.prs(branch).find((item) => item.state === "MERGED" && item.headRefOid === head);
+    const pr = this.prs(branch).find((item) => item.state === "MERGED");
     if (!pr) { throw new Error("Current task commit has not been merged"); }
     this.git("fetch", "origin", "dev");
-    this.git("merge-base", "--is-ancestor", head, "origin/dev");
+    // Le commit local peut précéder une actualisation distante de la PR.
+    this.git("merge-base", "--is-ancestor", head, pr.headRefOid);
+    this.git("merge-base", "--is-ancestor", pr.headRefOid, "origin/dev");
     if (this.issue(number).state === "OPEN") {
       this.gh("issue", "close", String(number), "--comment", `Merged in PR #${pr.number}.`);
     }
