@@ -71,7 +71,7 @@
 
 **Avancement : 0/1 (0 %)**
 
-- [ ] **P4** [#56](https://github.com/SandBox-Workshop/royal-chronicle/issues/56) — Fix member count mismatch in enslaved campaigns
+- [ ] **P4** [#56](https://github.com/SandBox-Workshop/royal-chronicle/issues/56) — Exclude internal dead squads from campaign snapshots
 
 ---
 
