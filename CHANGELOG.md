@@ -5,6 +5,20 @@ sont documentées dans ce fichier.
 
 Le projet suit les principes du versionnage sémantique.
 
+## [0.4.1] - 2026-12-13
+
+### Fixed
+
+- Exclusion des escouades internes `__DEAD_SQUAD__` lors de l'extraction.
+- Normalisation du nombre d'escouades actives.
+- Correction de l'échec d'extraction après la mort d'un personnage.
+
+### Tests
+
+- Ajout de 9 tests de non-régression.
+- Validation sur une sauvegarde Kenshi réelle.
+- Validation de la compatibilité avec le moteur de détection existant.
+
 ## [0.4.0] - 2026-12-11
 
 ### Ajouts
