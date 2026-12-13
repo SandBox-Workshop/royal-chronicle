@@ -1,5 +1,6 @@
 import { parseArgs } from "node:util";
 
+import { ChronicleCommand } from "./commands/chronicle.command.js";
 import { JournalCommand } from "./commands/journal.command.js";
 import { DetectCommand } from "./commands/detect.command.js";
 import { ExtractCommand } from "./commands/extract.command.js";
@@ -18,6 +19,7 @@ export interface CliStreams {
  * Gère les commandes et les arguments de Royal Chronicle.
  */
 export class Cli {
+  private readonly chronicleCommand = new ChronicleCommand();
   private readonly journalCommand = new JournalCommand();
   private readonly detectCommand = new DetectCommand();
   private readonly extractCommand = new ExtractCommand();
@@ -54,6 +56,9 @@ export class Cli {
 
         case "journal":
           return await this.runJournal(args.slice(1));
+
+        case "chronicle":
+          return await this.runChronicle(args.slice(1));
 
         default:
           throw new Error(`Unknown command: ${command}`);
@@ -159,6 +164,29 @@ export class Cli {
     return 0;
   }
 
+  /** Analyse et exécute la génération directe depuis les snapshots. */
+  private async runChronicle(args: readonly string[]): Promise<number> {
+    const { values, positionals } = parseArgs({
+      args: [...args], strict: true, allowPositionals: true,
+      options: { output: { type: "string", short: "o" }, help: { type: "boolean", short: "h" } },
+    });
+    if (values.help) {
+      this.streams.stdout([
+        "Generate a Markdown campaign journal directly from snapshots", "", "Usage:",
+        "  royal-chronicle chronicle <snapshot-directory> [options]", "", "Options:",
+        "  -o, --output <file>    Write the journal to a new file", "  -h, --help             Display help", "",
+        "Snapshots are sorted by campaign time. At least two distinct times are required.",
+        "Without --output, the journal is written to stdout.", "Existing output files are never overwritten.", "",
+      ].join("\n"));
+      return 0;
+    }
+    const directory = positionals[0];
+    if (positionals.length !== 1 || directory === undefined) {throw new Error("Expected exactly one snapshot directory");}
+    const result = await this.chronicleCommand.execute({ directory, ...(values.output === undefined ? {} : { output: values.output }) });
+    if (result.length > 0) {this.streams.stdout(result);}
+    return 0;
+  }
+
   /**
    * Affiche l'aide générale de Royal Chronicle.
    */
@@ -174,6 +202,7 @@ export class Cli {
         "  extract    Extract a Kenshi campaign snapshot",
         "  detect     Detect events between two campaign snapshots",
         "  journal    Generate a Markdown campaign journal",
+        "  chronicle  Generate a journal directly from snapshots",
         "",
         "Options:",
         "  -h, --help    Display help",
