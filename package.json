@@ -24,7 +24,9 @@
     "cli": "node dist/cli/index.js",
     "task:start": "tsx scripts/workflow/task-start.ts",
     "task:publish": "tsx scripts/workflow/task-publish.ts",
-    "task:sync": "tsx scripts/workflow/task-sync.ts"
+    "task:sync": "tsx scripts/workflow/task-sync.ts",
+    "release:prepare": "tsx scripts/workflow/release-prepare.ts",
+    "release:publish": "tsx scripts/workflow/release-publish.ts"
   },
   "keywords": [
     "kenshi",
