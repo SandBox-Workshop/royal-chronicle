@@ -8,10 +8,10 @@
 
 | Indicateur | Valeur |
 | --- | ---: |
-| Total | 43 |
+| Total | 44 |
 | Ouvertes | 8 |
-| Fermées | 35 |
-| Avancement | 81 % |
+| Fermées | 36 |
+| Avancement | 82 % |
 
 ## Roadmap
 
@@ -69,9 +69,9 @@
 
 ### v0.5.0 - User Experience
 
-**Avancement : 0/8 (0 %)**
+**Avancement : 1/8 (13 %)**
 
-- [ ] **P4** [#70](https://github.com/SandBox-Workshop/royal-chronicle/issues/70) — Implement direct chronicle generation from snapshots
+- [x] **P4** [#70](https://github.com/SandBox-Workshop/royal-chronicle/issues/70) — Implement direct chronicle generation from snapshots
 - [ ] **P4** [#71](https://github.com/SandBox-Workshop/royal-chronicle/issues/71) — Implement journal append mode
 - [ ] **P4** [#72](https://github.com/SandBox-Workshop/royal-chronicle/issues/72) — Prevent duplicate journal intervals
 - [ ] **P4** [#73](https://github.com/SandBox-Workshop/royal-chronicle/issues/73) — Implement explicit output overwrite mode
@@ -82,11 +82,12 @@
 
 ### Sans milestone
 
-**Avancement : 3/3 (100 %)**
+**Avancement : 3/4 (75 %)**
 
 - [x] **P4** [#56](https://github.com/SandBox-Workshop/royal-chronicle/issues/56) — Exclude internal dead squads from campaign snapshots
 - [x] **P4** [#62](https://github.com/SandBox-Workshop/royal-chronicle/issues/62) — Automate Git development workflow
 - [x] **P4** [#66](https://github.com/SandBox-Workshop/royal-chronicle/issues/66) — Automate release workflow
+- [ ] **P4** [#80](https://github.com/SandBox-Workshop/royal-chronicle/issues/80) — Handle outdated pull requests in task workflow
 
 ---
 
